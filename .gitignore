@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Editor / OS cruft
+*.swp
+*~
+Thumbs.db
+
+# Logs
+*.log
+
+# Python tooling caches (from init's repo_probe)
+.ruff_cache/
+__pycache__/
+*.pyc

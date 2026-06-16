@@ -1,0 +1,80 @@
+name: Bug report
+description: Report a reproducible bug with impact, evidence, and clear verification expectations
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Provide enough detail for an engineering reviewer or coding agent to reproduce the issue, understand its impact, and verify the fix.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing the bug and the impacted area.
+      placeholder: Checkout fails when a coupon is applied after shipping is recalculated
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Choose the user or business impact.
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior
+      description: Describe what happens today.
+      placeholder: The checkout API returns 500 after the coupon is applied and the order cannot be completed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: Describe what should happen instead.
+      placeholder: The order should recalculate totals and allow checkout to continue.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: List the exact steps, data, and environment needed to reproduce the bug.
+      placeholder: |
+        1. Create a cart with one physical item
+        2. Enter coupon SAVE10
+        3. Change shipping method to express
+        4. Submit checkout
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs, screenshots, or links
+      description: Add stack traces, screenshots, Sentry links, or related PRs/issues.
+      placeholder: Paste logs or links here
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Define how a reviewer should verify the fix.
+      placeholder: |
+        - Checkout succeeds with and without a coupon
+        - Total calculation matches expected values
+        - Regression test covers the failing path
+    validations:
+      required: true

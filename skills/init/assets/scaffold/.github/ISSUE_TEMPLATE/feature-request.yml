@@ -1,0 +1,71 @@
+name: Feature request
+description: Propose a user-facing or system-facing enhancement with scope and acceptance criteria
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for scoped feature work. Good feature requests describe the problem, the desired outcome, and how success will be evaluated.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing the requested capability.
+      placeholder: Add CSV export for filtered customer lists
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: Describe the pain point, business reason, or user need behind the request.
+      placeholder: Support agents need to export the exact list they are viewing without rebuilding the query elsewhere.
+    validations:
+      required: true
+
+  - type: textarea
+    id: desired-outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the user-visible result or system behavior that should exist after implementation.
+      placeholder: Agents can export the currently filtered list as CSV from the customer table view.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and constraints
+      description: List what is in scope, what is out of scope, and any constraints or dependencies.
+      placeholder: |
+        In scope:
+        - CSV export for current filters
+        - Audit logging of export action
+
+        Out of scope:
+        - Background export jobs
+        - PDF export
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Link related docs, mockups, issues, PRs, or examples.
+      placeholder: Add links here
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Define the checks a reviewer should use to decide whether the feature is complete.
+      placeholder: |
+        - Export respects active filters and visible columns
+        - CSV headers match table labels
+        - Export action is permission-gated
+        - Docs or help text are updated if needed
+    validations:
+      required: true

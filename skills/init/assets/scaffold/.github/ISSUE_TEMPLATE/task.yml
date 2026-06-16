@@ -1,0 +1,61 @@
+name: Task
+description: Track a scoped engineering task, cleanup, refactor, or operational change
+title: "[Task]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for concrete implementation work that is not best described as a bug or feature request.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing the task.
+      placeholder: Refactor the billing webhook parser to isolate provider-specific logic
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Explain why this task matters now.
+      placeholder: The current parser mixes provider normalization and persistence logic, which makes fixes risky and review slow.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Describe exactly what should change and what should stay untouched.
+      placeholder: |
+        In scope:
+        - Extract provider-specific mapping into separate module
+        - Keep current webhook contract unchanged
+
+        Out of scope:
+        - Changing billing provider
+        - Reworking event storage
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and references
+      description: List linked issues, PRs, docs, incidents, or blockers.
+      placeholder: Add links here
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: List the concrete conditions for done.
+      placeholder: |
+        - Existing webhook behavior stays unchanged
+        - New module boundaries are covered by tests
+        - Documentation is updated if the workflow changes
+    validations:
+      required: true

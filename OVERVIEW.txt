@@ -1,0 +1,50 @@
+victor-workflows — o que é cada peça
+==============================================================================
+SDLC opinativo para Claude Code: workflows ponta-a-ponta + lentes auxiliares + subagentes, com quality gates que barram trabalho ruim antes do merge.
+
+
+WORKFLOWS (slash commands)
+------------------------------------------------------------------------------
+/init       (init)                Bootstrap + x-ray de um repo: docs canônicos, .gitignore, templates, scaffolding de commit. Deixa o repo pronto para os demais.
+/discovery  (discovery-workflow)  Pedido cru → triagem → framing → requisitos → risks → roadmap em issues priorizadas (RICE).
+/feature    (feature-workflow)    Entrega gated de feature/refactor: Product → Plan → Impl (TDD) → Tests → Review → Integration → Security → QA → Closure.
+/bug        (bug-workflow)        Defeito em 3 papéis: Detective → Bug Fixer (test + fix mínimo) → Impact Reviewer. Modo incidente mitiga a produção primeiro.
+/xray       (app-xray)            Auditoria read-only do app inteiro (bugs, regras faltando, segurança); verifica e roteia, nunca conserta no lugar.
+/release    (release-workflow)    Corta release versionada após o merge: higiene git, semver, changelog, tag/publish, deploy + smoke.
+
+
+SKILLS AUXILIARES (lentes — dentro dos workflows ou sob demanda)
+------------------------------------------------------------------------------
+product-review           Gate 0: o problema/escopo/valor faz sentido?
+architect-review         Decisões de arquitetura e trade-offs estruturais.
+plan-critic              Gate 1: audita o plano antes de codar.
+local-code-review        Gate 2: review multiangular do diff antes do commit.
+whitebox-pentest         Gate 2c: segurança COM código (OWASP/ASVS) + triagem TP/FP inline.
+blackbox-pentest         Pentest SEM código, no sistema rodando (DAST + PoC).
+qa-engineer              Gate 3: QA funcional com health score.
+frontend-design          Cria UI com identidade; lê docs/DESIGN.md primeiro.
+frontend-auditor         Gate 3b: auditoria visual da UI (spacing, a11y, AI-slop).
+design-discovery         Pré-design: entrevista references e gera docs/DESIGN.md.
+testing-strategy         Classifica a stack e define o mix de testes/smoke.
+agent-docs               Quais docs canônicos um diff deve mudar (escopo de PR).
+atualizar-docs           Manutenção repo-wide de docs + memória; detecta drift.
+padronizacao-de-codigo   Auditoria de convenções (nomes, padrões, tipos).
+production-readiness     Avaliação em 6 fases de prontidão para produção.
+
+
+SUBAGENTES (processos especialistas despachados pelos workflows)
+------------------------------------------------------------------------------
+feature-mapper            Engenharia reversa de uma feature (stack, fluxos, integrações).
+integration-checker       Gate 2b: wiring cross-module (rotas, auth, env, contratos).
+concurrency-analyst       Race conditions, deadlocks, isolation, idempotência.
+chaos-engineer            Falhas, cascatas, timeouts, resiliência.
+data-analyst              Dashboards, KPIs, baseline, A/B tests.
+legal-compliance-checker  LGPD/GDPR/HIPAA, contratos, multi-jurisdição.
+sprint-prioritizer        Priorização RICE dependency-aware (roadmap split).
+deep-researcher           Pesquisa web extensiva com fontes autoritativas.
+
+
+DEPENDÊNCIAS
+------------------------------------------------------------------------------
+Obrigatória: superpowers.   Opcionais: agent-browser (UI, auto-instala) · code-review-graph (pré-scan).
+Detalhes: ORCHESTRATION.md · docs/quality-gates.md · README.md (instalação).
